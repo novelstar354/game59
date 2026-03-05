@@ -6,9 +6,28 @@
 <title>RHYTHM GAME</title>
 <link rel="icon" href="https://d2o4rrq92x9csx.cloudfront.net/articles/7-7-3-2.webp" sizes="16×16" type="image/png" />  
 <style>
-body{margin:0;font-family:sans-serif;background:#111;color:white;display:flex;flex-direction:column;align-items:center;user-select: none;
-  -webkit-user-select: none;}
-#game{position:relative;width:500px;height:700px;background:#222;margin-top:20px;border:3px solid cyan;overflow:hidden;box-shadow:0 0 20px #0ff;}
+body{
+margin:0;
+font-family:sans-serif;
+background:#111;
+color:white;
+display:flex;
+flex-direction:column;
+align-items:center;
+height:100vh;
+}
+
+#game{
+position:relative;
+width:min(90vw,500px);
+aspect-ratio:5/7;
+background:#222;
+margin-top:10px;
+border:3px solid cyan;
+overflow:hidden;
+box-shadow:0 0 20px #0ff;
+touch-action:none;
+}
 .lane{position:absolute;bottom:0;width:20%;height:100%;border-left:1px solid rgba(255,255,255,0.2);border-right:1px solid rgba(255,255,255,0.2);box-sizing:border-box;transition:background 0.1s;}
 .lane.pressed{background:rgba(0,255,255,0.2);}
 .lane-key{position:absolute;bottom:5px;width:100%;text-align:center;font-weight:bold;font-size:18px;color:#0ff;}
@@ -127,7 +146,7 @@ function createNote(lane,type='tap',length=0,slideToLane=null,flickDir=null){
   const note=document.createElement('div');
   note.className='note '+type;
   note.style.left=(lane*20)+'%';
-  note.style.bottom='700px';
+  note.style.bottom = game.clientHeight + 'px';
   if(type==='long'||type==='longslide') note.style.height=length+'px';
   if(type==='slide'||type==='longslide') note.dataset.targetLane=slideToLane;
   if(type==='flick') note.textContent=flickDir||'↑';
